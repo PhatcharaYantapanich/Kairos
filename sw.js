@@ -1,16 +1,23 @@
 // Kairos service worker — offline app shell + notification clicks.
-const VERSION = '202611081534';
+const VERSION = '202612010735';
 const SHELL = `kairos-shell-${VERSION}`;
 const RUNTIME = 'kairos-runtime';
-const ASSETS = ['./', 'index.html', `app.js?v=${VERSION}`, `app.css?v=${VERSION}`, `config.js?v=${VERSION}`, 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'badge-96.png', 'metron/', 'metron/index.html', 'metron/manifest.webmanifest', 'metron/icon-192.png', 'metron/apple-touch-icon.png', 'metron/icon.svg', 'icon.svg', 'App-5P3STI4B.js', 'MoneyLink-DQLXE3WG.js', 'ProjectPM-FHGOM4SG.js', 'activity-Z33ZBH5P.js', 'ai-LAB3UDAQ.js', 'ai-QD5FIENR.js', 'apps-3XLDSM57.js', 'cattrans-KDVBIWY7.js', 'chunk-2UVAL5RU.js', 'chunk-3JPLASRB.js', 'chunk-4PP6KAIJ.js', 'chunk-5W4DQ6EV.js', 'chunk-75LXG64A.js', 'chunk-7XGA3MRI.js', 'chunk-B6YBAXGY.js', 'chunk-BO2WCURK.js', 'chunk-CT7JPBYU.js', 'chunk-DLNWOEN4.js', 'chunk-ECSC66G4.js', 'chunk-FSWXDEIM.js', 'chunk-GZDH44XS.js', 'chunk-HDQKSFPE.js', 'chunk-HOQSILHQ.js', 'chunk-IFXIIKDJ.js', 'chunk-JUZMOXVU.js', 'chunk-L7XUEV35.js', 'chunk-LQIV7JKN.js', 'chunk-LT6TMHF5.js', 'chunk-M4RB7EMP.js', 'chunk-MO6CMK4P.js', 'chunk-MQTVLRMF.js', 'chunk-MUEVGQQP.js', 'chunk-QJUMC5XX.js', 'chunk-TDDRRNZU.js', 'chunk-WOT6VMZA.js', 'chunk-WQ4IJHTX.js', 'chunk-WSY3BGRA.js', 'chunk-WTXIYJYG.js', 'clock-N3ZLRNQV.js', 'cloud-BCTOXFO5.js', 'cloudctl-NPE3GQOK.js', 'date-LY5JOL7Z.js', 'egg-BAO55PKA.js', 'index.esm-B43YSHPE.js', 'index.esm-RTEO4NVN.js', 'index.esm-SKEIU7C5.js', 'money-QKHLPNGH.js', 'naming-7DYKWSV4.js', 'parse-56UTVQEX.js', 'review-PXLMF3V7.js', 'server-NZ3ELVLV.js', 'state-IK4XJODH.js', 'state-OBH4E7VX.js', 'stickers-TTBO5EK4.js', 'store-4MOBJBPI.js'];
+const ASSETS = ['./', 'index.html', `app.js?v=${VERSION}`, `app.css?v=${VERSION}`, `config.js?v=${VERSION}`, 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'badge-96.png', 'metron/', 'metron/index.html', 'metron/manifest.webmanifest', 'metron/icon-192.png', 'metron/apple-touch-icon.png', 'metron/icon.svg', 'icon.svg', 'App-BUL3ETMR.js', 'MoneyLink-DDP4O6RW.js', 'ProjectPM-Q4XIDFJU.js', 'activity-NEWGAJX3.js', 'ai-LMDFD4MZ.js', 'ai-TI5MVMTR.js', 'apps-F73GCKFO.js', 'banner-QS5F2AGD.js', 'cattrans-U2DYCRVN.js', 'chunk-3JPLASRB.js', 'chunk-5PRQF5XC.js', 'chunk-7DKWTN5Q.js', 'chunk-7FFZXPN5.js', 'chunk-7KCP24S3.js', 'chunk-AVSJSEXJ.js', 'chunk-ECSC66G4.js', 'chunk-F7QTRABW.js', 'chunk-G2CMAATG.js', 'chunk-GKREI675.js', 'chunk-HGAREMRI.js', 'chunk-ITDMSJ6S.js', 'chunk-JUZMOXVU.js', 'chunk-JWWZSLTE.js', 'chunk-KRABBOUS.js', 'chunk-LEMODPCP.js', 'chunk-MO6CMK4P.js', 'chunk-MOXARMRQ.js', 'chunk-NBBOQHPH.js', 'chunk-OSMS2CVO.js', 'chunk-QJUMC5XX.js', 'chunk-SNZBID5S.js', 'chunk-SRX5RRBC.js', 'chunk-UTHJ5I3M.js', 'chunk-VJ7HP3QG.js', 'chunk-VZH5GGXX.js', 'chunk-WEKTDW5H.js', 'chunk-WOT6VMZA.js', 'chunk-WTXIYJYG.js', 'chunk-X5PCBJI3.js', 'chunk-XSJJY5UH.js', 'chunk-YE7JDTUP.js', 'clock-UQ3ZZRTZ.js', 'cloud-BCTOXFO5.js', 'cloudctl-Y6CYCC4R.js', 'date-QDQ22LDZ.js', 'egg-BAO55PKA.js', 'index.esm-B43YSHPE.js', 'index.esm-RTEO4NVN.js', 'index.esm-SKEIU7C5.js', 'money-4RP222H5.js', 'naming-CHBZR65U.js', 'notifs-X3GCPVES.js', 'parse-GKDVRA2I.js', 'review-NENPNHJD.js', 'server-3XMRRLDN.js', 'state-GZ35TDP5.js', 'state-WP7LFGMD.js', 'stickers-QNQCLXVY.js', 'store-4V6RQ7PF.js'];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(SHELL).then((c) => c.addAll(ASSETS)).catch(() => {}));
+  // v6.3: one missing file no longer leaves the whole offline copy empty (addAll is all-or-nothing)
+  e.waitUntil(caches.open(SHELL).then((c) => Promise.allSettled(ASSETS.map((a) => c.add(new Request(a, { cache: 'reload' }))))).catch(() => {}));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
     const keys = await caches.keys();
     await Promise.all(keys.filter((k) => k.startsWith('kairos-shell-') && k !== SHELL).map((k) => caches.delete(k)));
+    // v6.3: drop old build chunks from the runtime cache (they used to pile up with every update)
+    try {
+      const rt = await caches.open(RUNTIME);
+      const keep = new Set(ASSETS.map((a) => new URL(a, self.registration.scope).pathname));
+      for (const req of await rt.keys()) { const u = new URL(req.url); if (u.origin === self.location.origin && /\/(App|chunk|cloud|index\.esm|[a-z]+)-[A-Z0-9]{8}\.js$/.test(u.pathname) && !keep.has(u.pathname)) await rt.delete(req); }
+    } catch {}
     await self.clients.claim();
   })());
 });
@@ -78,5 +85,16 @@ self.addEventListener('push', (e) => {
   e.waitUntil((async () => {
     if (n.app_badge != null && self.navigator.setAppBadge) { try { +n.app_badge ? await self.navigator.setAppBadge(+n.app_badge) : await self.navigator.clearAppBadge(); } catch {} }
     await self.registration.showNotification(n.title || 'Kairos', { body: n.body || '', data, icon: 'icon-192.png', badge: 'badge-96.png', tag: n.tag, lang: n.lang || 'th', silent: !!n.silent });
+    // v6.3: keep it for the app's notification list (การแจ้งเตือน) — read and cleared when the app opens
+    const entry = { title: n.title || 'Kairos', body: n.body || '', url: data.taskId ? `./?task=${data.taskId}` : data.url || '', tag: n.tag || '', at: Date.now(), app: /metron/i.test(data.url || '') ? 'metron' : 'kairos' };
+    try {
+      const c = await caches.open('kairos-notifs');
+      const old = await c.match('./__notifs');
+      const arr = old ? await old.json().catch(() => []) : [];
+      arr.push(entry);
+      await c.put('./__notifs', new Response(JSON.stringify(arr.slice(-100)), { headers: { 'content-type': 'application/json' } }));
+    } catch {}
+    const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const w of wins) w.postMessage({ type: 'notif-logged' });
   })());
 });

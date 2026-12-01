@@ -1,5 +1,5 @@
 {
-  "name": "Metron — การเงิน",
+  "name": "Metron",
   "short_name": "Metron",
   "description": "รายรับรายจ่าย งบรายวัน อ่านสลิปด้วย AI และแผนการเงิน — ใช้ข้อมูลเดียวกับ Kairos",
   "id": "./",
@@ -7,7 +7,6 @@
   "scope": "./",
   "display": "standalone",
   "display_override": [
-    "window-controls-overlay",
     "standalone"
   ],
   "orientation": "any",
@@ -59,5 +58,8 @@
         }
       ]
     }
-  ]
+  ],
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  }
 }
