@@ -23,4 +23,10 @@ window.KAIROS_CONFIG = {
   // (public, not a secret). Needed when App Check is enforced for AI Logic (Gemini).
   // Leave '' to turn off.
   appCheckSiteKey: '',
+
+  // v6.4 Microsoft 365 / Teams — Microsoft Entra › App registrations › Kairos › Application (client) ID
+  // (public, not a secret; or paste it in Settings › แอพที่เชื่อมต่อ › Microsoft 365). Leave '' until then.
+  msClientId: '',
+  // 'common' = work, school and personal Microsoft accounts · 'organizations' = work/school only
+  msTenant: 'common',
 };
