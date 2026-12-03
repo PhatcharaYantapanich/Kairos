@@ -24,6 +24,10 @@ window.KAIROS_CONFIG = {
   // Leave '' to turn off.
   appCheckSiteKey: '',
 
+  // v6.5 the Kairos server (Cloudflare Worker kairos-server): calendar hub, lock-screen push, widgets,
+  // Siri, permanent Google/Microsoft. Public address, not a secret.
+  googleTokenServer: 'https://kairos-server.6541169226.workers.dev',
+
   // v6.4 Microsoft 365 / Teams — Microsoft Entra › App registrations › Kairos › Application (client) ID
   // (public, not a secret; or paste it in Settings › แอพที่เชื่อมต่อ › Microsoft 365). Leave '' until then.
   msClientId: '',
