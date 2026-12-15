@@ -1,8 +1,8 @@
 // Kairos service worker — offline app shell + notification clicks.
-const VERSION = '202612030549';
+const VERSION = '202612150428';
 const SHELL = `kairos-shell-${VERSION}`;
 const RUNTIME = 'kairos-runtime';
-const ASSETS = ['./', 'index.html', `app.js?v=${VERSION}`, `app.css?v=${VERSION}`, `config.js?v=${VERSION}`, 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'badge-96.png', 'metron/', 'metron/index.html', 'metron/manifest.webmanifest', 'metron/icon-192.png', 'metron/apple-touch-icon.png', 'metron/icon.svg', 'icon.svg', 'App-VOBB5YGZ.js', 'BrowserPerformanceMeasurement-XFJ3UU76.js', 'MoneyLink-XUHWNTRJ.js', 'ProjectPM-I5XX4IOU.js', 'activity-WY6Z7JYP.js', 'ai-AKSFXP7R.js', 'ai-ORMAUH43.js', 'apps-BRRBTKUM.js', 'banner-T4UW6D4R.js', 'cattrans-SRFMLQOP.js', 'chunk-3I7K64I3.js', 'chunk-3JPLASRB.js', 'chunk-3LWEPODK.js', 'chunk-3MLUGV47.js', 'chunk-5AVEBTHJ.js', 'chunk-5UGTBPB6.js', 'chunk-A7G4LMFB.js', 'chunk-AX3M2URN.js', 'chunk-BV56PBUF.js', 'chunk-DLD3NKNV.js', 'chunk-ECSC66G4.js', 'chunk-G72UO6OH.js', 'chunk-GMXVWRRB.js', 'chunk-GXBZIKGL.js', 'chunk-IMPERYVT.js', 'chunk-JFFS4AXB.js', 'chunk-JQSISYTF.js', 'chunk-JXPTPYMK.js', 'chunk-KGUKZLJC.js', 'chunk-KWSAU47J.js', 'chunk-PWA24N53.js', 'chunk-Q6PA7LKU.js', 'chunk-QJUMC5XX.js', 'chunk-QNK7A2GV.js', 'chunk-RCMI2FCN.js', 'chunk-RKP2SO2L.js', 'chunk-S2EC6WBV.js', 'chunk-SBRENOLF.js', 'chunk-TERFSYWU.js', 'chunk-URCKNHQO.js', 'chunk-WAMTUPMT.js', 'chunk-WOT6VMZA.js', 'chunk-WTXIYJYG.js', 'chunk-X6YHEMIY.js', 'chunk-YURFXDX2.js', 'chunk-ZHTAG5D2.js', 'clock-WZRF36UL.js', 'cloud-W6CCPZPV.js', 'cloudctl-TUNKKZVS.js', 'date-EI64EUN7.js', 'dist-PDHG62Z6.js', 'egg-BAO55PKA.js', 'hub-2CEY5YA5.js', 'index.esm-B43YSHPE.js', 'index.esm-RTEO4NVN.js', 'index.esm-SKEIU7C5.js', 'money-JS7G3WYR.js', 'ms-A6K2RNP6.js', 'naming-GQAG56D6.js', 'notifs-BX3OOWYU.js', 'parse-FQCLWFZE.js', 'review-MNJPANPJ.js', 'selectors-UD7I5T4F.js', 'server-2IYXJ4O7.js', 'srv-M7RFM3YK.js', 'state-APDFBNCV.js', 'state-UZS33BA2.js', 'stickers-FX7SZSWF.js', 'store-YGWEY6NI.js'];
+const ASSETS = ['./', 'index.html', `app.js?v=${VERSION}`, `app.css?v=${VERSION}`, `config.js?v=${VERSION}`, 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'badge-96.png', 'icon.svg', 'BrowserPerformanceMeasurement-YXLYF7WZ.js', 'ProjectPM-HOEE7CTI.js', 'activity-YEYUMDGK.js', 'ai-SDPEKFTC.js', 'banner-B4WBPLDW.js', 'cattrans-TYHH5IFF.js', 'chunk-2UOYPCUC.js', 'chunk-3JPLASRB.js', 'chunk-3TIRZXI2.js', 'chunk-6HGTA4FD.js', 'chunk-A6XHLVKB.js', 'chunk-BYDA6BGW.js', 'chunk-C5544MP5.js', 'chunk-DL5BSDMG.js', 'chunk-ECLAIU6T.js', 'chunk-ECSC66G4.js', 'chunk-EFBVXUBP.js', 'chunk-EZEJR4NC.js', 'chunk-H65DYZOX.js', 'chunk-HVAX6JMZ.js', 'chunk-IC5J5EAC.js', 'chunk-JF5IN4ZM.js', 'chunk-JGHTHW3L.js', 'chunk-JXKRGX52.js', 'chunk-KHRKSCCW.js', 'chunk-MEMXJX34.js', 'chunk-NWSRGWBK.js', 'chunk-OZHCM4OA.js', 'chunk-TWNR74AC.js', 'chunk-U6K4VRBW.js', 'chunk-WOT6VMZA.js', 'chunk-ZEPHWOXK.js', 'chunk-ZFYEQXJV.js', 'clock-F3TRTZEB.js', 'cloud-NNMAOVV6.js', 'cloudctl-PGRNP2AL.js', 'date-6ZGVJBXR.js', 'dist-BCRKHU4Z.js', 'egg-BAO55PKA.js', 'hub-57AXYEDY.js', 'index.esm-LDREX42H.js', 'index.esm-TI5LQOE5.js', 'index.esm-YNXKZZ3P.js', 'ms-47WPWSBN.js', 'naming-PVULZFXE.js', 'notifs-COQXBQR4.js', 'review-7R74JLWG.js', 'selectors-S423GBOQ.js', 'server-VQI4AJKT.js', 'srv-YJ6JQP2R.js', 'state-WMBVVFX7.js', 'stickers-M2PX3FRA.js', 'store-7Z7GD3Y6.js'];
 
 self.addEventListener('install', (e) => {
   // v6.3: one missing file no longer leaves the whole offline copy empty (addAll is all-or-nothing)
@@ -43,13 +43,14 @@ self.addEventListener('fetch', (e) => {
   }
   if (url.origin !== self.location.origin) return;
   // navigations: network-first, fall back to cached shell (offline)
-  // v5.4: ./metron/ is the same app opened on its money face (its own page + manifest)
+  // v7.0: ./metron/ only forwards to Metron's own address now — never answer it with the Kairos shell
+  if (req.mode === 'navigate' && /\/metron\/?(index\.html)?$/.test(url.pathname)) return;
   // v6.4: sign-in pop-ups (Microsoft) are plain pages — never answer them with the app shell
   if (req.mode === 'navigate' && /ms-auth\.html$/.test(url.pathname)) return;
   if (req.mode === 'navigate') {
-    const page = /\/metron\/?(index\.html)?$/.test(url.pathname) ? 'metron/index.html' : 'index.html';
+    const page = 'index.html';
     e.respondWith(fetch(req).then((res) => { if (res.ok) caches.open(SHELL).then((c) => c.put(page, res.clone())); return res; })
-      .catch(async () => (await caches.match(page)) || (await caches.match(page === 'index.html' ? './' : 'metron/'))));
+      .catch(async () => (await caches.match(page)) || (await caches.match('./'))));
     return;
   }
   // app assets: cache-first (versioned), then network
@@ -66,7 +67,8 @@ self.addEventListener('notificationclick', (e) => {
   const url = d.url || (taskId ? `./?task=${taskId}` : './');
   e.waitUntil((async () => {
     const all = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-    const client = all[0];
+    // v7.0: Metron (…/Metron/) is on the same site — only a Kairos window takes the tap
+    const client = all.find((c) => new URL(c.url).pathname.startsWith(new URL(self.registration.scope).pathname) && !/\/metron\//.test(new URL(c.url).pathname)) || null;
     if (client) {
       await client.focus();
       client.postMessage(taskId ? { type: 'open-task', taskId } : { type: 'open-url', url });
